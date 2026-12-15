@@ -279,7 +279,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10px;
   min-height: var(--nav-height);
 }
 
@@ -322,7 +322,7 @@ button {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -332,9 +332,9 @@ button {
   display: inline-flex;
   align-items: center;
   min-height: 40px;
-  padding: 6px 11px;
+  padding: 6px 9px;
   border-radius: var(--radius-sm);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 700;
   white-space: nowrap;
   color: var(--ink-secondary);
@@ -364,16 +364,16 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 42px;
-  min-width: 42px;
-  padding: 0 12px;
+  gap: 6px;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0 10px;
   white-space: nowrap;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background: var(--bg-card);
   color: var(--ink-primary);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 700;
   transition: border-color var(--t-fast), background var(--t-fast);
 }
@@ -1467,7 +1467,7 @@ button {
 /* ==========================================================================
    9. Responsive Breakpoints (Zero Overflow 320px .. 1440px)
    ========================================================================== */
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .nav-links,
   .nav-actions {
     display: none;
@@ -1475,6 +1475,9 @@ button {
   .nav-mobile-controls {
     display: inline-flex;
   }
+}
+
+@media (max-width: 1080px) {
   .hero-grid,
   .showcase-card,
   .download-grid,
