@@ -8,7 +8,7 @@
   var THEME_KEY = 'stickdani_site_theme';
   var LANG_KEY = 'stickdani_site_lang';
   var currentLang = 'ar';
-  var currentSha = '';
+  var currentSha = '2fba3481982a6f7cc921bbf17686a7ab8cc9a647aa3a1d8322e8aa20ad794fce';
 
   var EN_COPY = {
     'skip': 'Skip to main content',
@@ -19,6 +19,7 @@
     'nav.features': 'Features',
     'nav.showcase': 'Screens',
     'nav.how': 'How to Use',
+    'nav.trouble': 'Troubleshooting',
     'nav.download': 'Download',
     'nav.faq': 'FAQ',
     'nav.downloadBtn': 'Download',
@@ -140,6 +141,21 @@
     'inst.s2': 'Open the file from Downloads and enable Allow from this source once if prompted by Android.',
     'inst.s3': 'Tap Install or Update, then launch [[latin:StickDani]] to enjoy the complete fresh sound library.',
     'inst.note': '[[strong:Update note:]] Installs cleanly over previous StickDani builds with the same signing key, preserving all your favorites, Studio stickers, and WhatsApp link.',
+    'trouble.eyebrow': 'Clear & quick fixes',
+    'trouble.title': 'Troubleshooting & Quick Support',
+    'trouble.lead': 'Practical tips for the most common Android setups to keep sound stickers and the Floating Bubble running smoothly.',
+    'trouble.c1.badge': 'WhatsApp Audio Playback',
+    'trouble.c1.title': 'Tap to unmute & update WhatsApp',
+    'trouble.c1.desc': 'WhatsApp mutes sound stickers by default until tapped; ensure your WhatsApp app is updated and media volume is turned up.',
+    'trouble.c2.badge': 'Network & VPN',
+    'trouble.c2.title': 'Stable internet for sticker sound',
+    'trouble.c2.desc': 'If a VPN or unstable connection delays WhatsApp audio downloads, verify your connection and tap or resend the sticker.',
+    'trouble.c3.badge': 'Battery & Floating Bubble',
+    'trouble.c3.title': 'Battery optimization on Samsung & Xiaomi',
+    'trouble.c3.desc': 'Add [[latin:StickDani]] to Never Sleeping Apps in battery settings so linking and the Floating Bubble stay active seamlessly.',
+    'trouble.c4.badge': 'Install & Updates',
+    'trouble.c4.title': 'Safe in-place updates preserving data',
+    'trouble.c4.desc': 'Signed with the official [[latin:v1+v2+v3]] key so every update installs cleanly over older builds without losing favorites or Studio stickers.',
     'faq.eyebrow': 'Clear answers',
     'faq.title': 'Frequently Asked Questions',
     'faq.lead': 'Key answers on playing sound stickers in WhatsApp, same-phone linking, Studio audio, and safe updates.',

@@ -8,9 +8,11 @@
   <meta name="description" content="تطبيق StickDani الرسمي لأندرويد: مئات الملصقات العربية والترند المتحركة بصوت حقيقي بدقة 30 إطار/ثانية، مصنّفة بدقة ضمن 10 أقسام، مع استوديو لصنع ملصقاتك الصوتية والفقاعة العائمة ودعم واتساب العادي وواتساب للأعمال.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_SY">
+  <meta property="og:url" content="https://dani-albitar.github.io/stickdani/">
   <meta property="og:title" content="StickDani — ملصقات واتساب متحركة بالصوت الحقيقي">
   <meta property="og:description" content="أرسل ملصقات متحركة بصوت حقيقي مباشرة داخل محادثات واتساب بضغطة واحدة، واصنع ملصقاتك من الفيديو أو الصورة والصوت.">
-  <meta property="og:image" content="./assets/brand/stickdani_icon_512.png">
+  <meta property="og:image" content="https://dani-albitar.github.io/stickdani/assets/brand/stickdani_icon_512.png">
+  <meta name="twitter:card" content="summary">
   <link id="site-favicon" rel="icon" type="image/svg+xml" href="./assets/brand/logo-light.svg">
   <link rel="apple-touch-icon" href="./assets/brand/stickdani_icon_512.png">
   <script>
@@ -56,6 +58,7 @@
             <li><a href="#features" data-i18n="nav.features">المزايا</a></li>
             <li><a href="#showcase" data-i18n="nav.showcase">الواجهات</a></li>
             <li><a href="#how-it-works" data-i18n="nav.how">طريقة الاستخدام</a></li>
+            <li><a href="#troubleshooting" data-i18n="nav.trouble">حل المشاكل</a></li>
             <li><a href="#download" data-i18n="nav.download">التحميل</a></li>
             <li><a href="#faq" data-i18n="nav.faq">الأسئلة الشائعة</a></li>
           </ul>
@@ -116,6 +119,7 @@
         <li><a href="#features" data-i18n="nav.features">المزايا</a></li>
         <li><a href="#showcase" data-i18n="nav.showcase">الواجهات</a></li>
         <li><a href="#how-it-works" data-i18n="nav.how">طريقة الاستخدام</a></li>
+        <li><a href="#troubleshooting" data-i18n="nav.trouble">حل المشاكل</a></li>
         <li><a href="#download" data-i18n="nav.download">التحميل</a></li>
         <li><a href="#faq" data-i18n="nav.faq">الأسئلة الشائعة</a></li>
       </ul>
@@ -178,10 +182,10 @@
               </span>
               <span class="meta-chip">
                 <span data-i18n="meta.sizeLabel">الحجم:</span>
-                <bdi dir="ltr" class="latin-num" data-meta="sizeLabel">95.0 MB</bdi>
+                <bdi dir="ltr" class="latin-num" data-meta="sizeLabel">94.96 MB</bdi>
               </span>
               <span class="meta-chip">
-                <bdi dir="ltr" class="latin-inline" data-meta="minAndroid">Android 5.0 – 15</bdi>
+                <bdi dir="ltr" class="latin-inline" data-meta="minAndroid">Android 5.0 - 15</bdi>
               </span>
             </div>
           </div>
@@ -199,7 +203,18 @@
                 </button>
               </div>
             </div>
-            <div class="stage-hint" data-i18n="hero.zoomHint">لقطات حقيقية من داخل التطبيق — اضغط على أي شاشة للتكبير</div>
+            <div class="hero-visual-bar">
+              <div class="stage-hint" data-i18n="hero.zoomHint">لقطات حقيقية من داخل التطبيق — اضغط على أي شاشة للتكبير</div>
+              <button type="button" class="stage-theme-pill" data-theme-toggle aria-pressed="false" aria-label="التبديل بين الوضع الفاتح والداكن">
+                <svg class="theme-icon-moon icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg class="theme-icon-sun icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/>
+                </svg>
+                <span data-theme-label>الوضع الداكن</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -592,11 +607,11 @@
               </div>
               <div class="spec-box">
                 <span class="spec-label" data-i18n="dl.specSize">حجم الملف</span>
-                <span class="spec-val"><bdi dir="ltr" class="latin-num" data-meta="sizeLabel">95.0 MB</bdi></span>
+                <span class="spec-val"><bdi dir="ltr" class="latin-num" data-meta="sizeLabel">94.96 MB</bdi></span>
               </div>
               <div class="spec-box">
                 <span class="spec-label" data-i18n="dl.specOs">التوافق</span>
-                <span class="spec-val"><bdi dir="ltr" class="latin-inline" data-meta="minAndroid">Android 5.0 – 15</bdi></span>
+                <span class="spec-val"><bdi dir="ltr" class="latin-inline" data-meta="minAndroid">Android 5.0 - 15</bdi></span>
               </div>
             </div>
 
@@ -628,8 +643,56 @@
       </div>
     </section>
 
+    <!-- 7.5. Quick Troubleshooting & Direct Support (#troubleshooting) -->
+    <section id="troubleshooting" class="section-canvas">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="trouble.eyebrow">حلول واضحة وسريعة</span>
+          </div>
+          <h2 class="section-title" data-i18n="trouble.title">حل المشاكل الشائعة والدعم السريع</h2>
+          <p class="section-lead" data-i18n="trouble.lead">إرشادات عملية لأكثر الحالات شيوعاً على أجهزة أندرويد لضمان أفضل تجربة للملصقات الصوتية والفقاعة العائمة.</p>
+        </div>
+
+        <div class="trouble-grid">
+          <article class="trouble-card">
+            <div class="trouble-card__head">
+              <span class="trouble-card__badge" data-i18n="trouble.c1.badge">تشغيل الصوت في واتساب</span>
+            </div>
+            <h3 class="trouble-card__title" data-i18n="trouble.c1.title">النقر على الملصق وتحديث واتساب</h3>
+            <p class="trouble-card__desc" data-i18n="trouble.c1.desc">يصل الملصق صامتاً افتراضياً داخل واتساب؛ انقر عليه لتشغيل صوته فوراً وتأكد من تحديث واتساب لآخر إصدار ورفع صوت الوسائط.</p>
+          </article>
+
+          <article class="trouble-card">
+            <div class="trouble-card__head">
+              <span class="trouble-card__badge" data-i18n="trouble.c2.badge">الشبكة والـ VPN</span>
+            </div>
+            <h3 class="trouble-card__title" data-i18n="trouble.c2.title">استقرار الإنترنت عند تحميل الصوت</h3>
+            <p class="trouble-card__desc" data-i18n="trouble.c2.desc">إذا تأخر تشغيل صوت الملصق أو ظهرت رسالة تعذّر التحميل بسبب الـ VPN أو ضعف الشبكة، تحقق من اتصال الإنترنت وأعد النقر على الملصق أو أرسله مجدداً.</p>
+          </article>
+
+          <article class="trouble-card">
+            <div class="trouble-card__head">
+              <span class="trouble-card__badge" data-i18n="trouble.c3.badge">البطارية والفقاعة العائمة</span>
+            </div>
+            <h3 class="trouble-card__title" data-i18n="trouble.c3.title">توفير البطارية في سامسونغ وشاومي</h3>
+            <p class="trouble-card__desc" data-i18n="trouble.c3.desc">لإبقاء الربط والفقاعة العائمة نشطين دون انقطاع، أضف <bdi dir="ltr" class="latin-inline">StickDani</bdi> إلى «تطبيقات لا تدخل في وضع السكون» في إعدادات البطارية.</p>
+          </article>
+
+          <article class="trouble-card">
+            <div class="trouble-card__head">
+              <span class="trouble-card__badge" data-i18n="trouble.c4.badge">التثبيت والتحديث</span>
+            </div>
+            <h3 class="trouble-card__title" data-i18n="trouble.c4.title">تحديث آمن يحفظ جميع بياناتك</h3>
+            <p class="trouble-card__desc" data-i18n="trouble.c4.desc">التطبيق موقّع رسمياً بمفتاح <bdi dir="ltr" class="latin-inline">v1+v2+v3</bdi> ويتحدّث مباشرة فوق النسخة السابقة مع الحفاظ على المفضلة والملصقات المصنوعة وربط واتساب.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- 8. FAQ Accordion (#faq) -->
-    <section id="faq" class="section-canvas">
+    <section id="faq" class="section-surface">
       <div class="container">
         <div class="section-header section-header--center">
           <div class="section-eyebrow">
@@ -718,6 +781,7 @@
             <li><a href="#features" data-i18n="nav.features">المزايا</a></li>
             <li><a href="#showcase" data-i18n="nav.showcase">الواجهات</a></li>
             <li><a href="#how-it-works" data-i18n="nav.how">طريقة الاستخدام</a></li>
+            <li><a href="#troubleshooting" data-i18n="nav.trouble">حل المشاكل</a></li>
             <li><a href="#download" data-i18n="nav.download">التحميل</a></li>
             <li><a href="#faq" data-i18n="nav.faq">الأسئلة الشائعة</a></li>
           </ul>
