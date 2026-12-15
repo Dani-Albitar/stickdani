@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F2F9FB">
+  <title>StickDani — ملصقات واتساب متحركة بالصوت الحقيقي</title>
+  <meta name="description" content="تطبيق StickDani الرسمي لأندرويد: مئات الملصقات العربية والترند المتحركة بصوت حقيقي بدقة 30 إطار/ثانية، مصنّفة بدقة ضمن 10 أقسام، مع استوديو لصنع ملصقاتك الصوتية والفقاعة العائمة ودعم واتساب العادي وواتساب للأعمال.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SY">
+  <meta property="og:title" content="StickDani — ملصقات واتساب متحركة بالصوت الحقيقي">
+  <meta property="og:description" content="أرسل ملصقات متحركة بصوت حقيقي مباشرة داخل محادثات واتساب بضغطة واحدة، واصنع ملصقاتك من الفيديو أو الصورة والصوت.">
+  <meta property="og:image" content="./assets/brand/stickdani_icon_512.png">
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="./assets/brand/logo-light.svg">
+  <link rel="apple-touch-icon" href="./assets/brand/stickdani_icon_512.png">
+  <script>
+    (function () {
+      try {
+        var savedTheme = window.localStorage.getItem('stickdani_site_theme');
+        var theme = savedTheme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#070B12' : '#F2F9FB');
+        var fav = document.getElementById('site-favicon');
+        if (fav) fav.setAttribute('href', theme === 'dark' ? './assets/brand/logo-dark.svg' : './assets/brand/logo-light.svg');
+        var savedLang = window.localStorage.getItem('stickdani_site_lang');
+        if (savedLang === 'en') {
+          document.documentElement.setAttribute('lang', 'en');
+          document.documentElement.setAttribute('dir', 'ltr');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">الانتقال إلى المحتوى الرئيسي</a>
+  <div id="site-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- 1. Sticky Header -->
+  <header id="site-header" class="site-header">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#top" class="brand-lockup" aria-label="StickDani — الصفحة الرئيسية" data-i18n-aria="brand.homeAria">
+          <img class="brand-lockup__mark" src="./assets/brand/logo-light.svg" data-brand-logo alt="" width="40" height="40">
+          <span class="brand-lockup__text">
+            <bdi dir="ltr" class="brand-lockup__name">Stick<span class="brand-lockup__accent">Dani</span></bdi>
+            <span class="brand-lockup__sub" data-i18n="brand.sub">ملصقات واتساب بالصوت الحقيقي</span>
+          </span>
+        </a>
+
+        <nav aria-label="التنقل الرئيسي" data-i18n-aria="nav.aria">
+          <ul class="nav-links">
+            <li><a href="#features" data-i18n="nav.features">المزايا</a></li>
+            <li><a href="#showcase" data-i18n="nav.showcase">الواجهات</a></li>
+            <li><a href="#how-it-works" data-i18n="nav.how">طريقة الاستخدام</a></li>
+            <li><a href="#download" data-i18n="nav.download">التحميل</a></li>
+            <li><a href="#faq" data-i18n="nav.faq">الأسئلة الشائعة</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="lang-toggle-nav" type="button" class="lang-toggle-btn" data-lang-toggle aria-label="Switch to English">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/>
+            </svg>
+            <span data-lang-label>EN</span>
+          </button>
+
+          <button id="theme-toggle-nav" type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="التبديل إلى الوضع الداكن">
+            <svg class="theme-icon-moon icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="theme-icon-sun icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span data-theme-label>الوضع الداكن</span>
+          </button>
+
+          <a href="#download" class="btn btn-primary btn-sm">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+            <span data-i18n="nav.downloadBtn">تحميل التطبيق</span>
+          </a>
+        </div>
+
+        <div class="nav-mobile-controls">
+          <button id="lang-toggle-mobile" type="button" class="lang-toggle-btn lang-toggle-btn--compact" data-lang-toggle aria-label="Switch to English">
+            <span data-lang-label>EN</span>
+          </button>
+          <button id="theme-toggle-mobile" type="button" class="theme-toggle-btn theme-toggle-btn--icon" data-theme-toggle aria-pressed="false" aria-label="التبديل إلى الوضع الداكن">
+            <svg class="theme-icon-moon icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="theme-icon-sun icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </button>
+          <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="فتح القائمة">
+            <svg id="nav-icon-menu" class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="6.5" x2="20" y2="6.5"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17.5" x2="20" y2="17.5"/>
+            </svg>
+            <svg id="nav-icon-close" class="icon-ltr" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="قائمة الجوال" data-i18n-aria="nav.drawerAria">
+      <ul class="mobile-drawer__links">
+        <li><a href="#features" data-i18n="nav.features">المزايا</a></li>
+        <li><a href="#showcase" data-i18n="nav.showcase">الواجهات</a></li>
+        <li><a href="#how-it-works" data-i18n="nav.how">طريقة الاستخدام</a></li>
+        <li><a href="#download" data-i18n="nav.download">التحميل</a></li>
+        <li><a href="#faq" data-i18n="nav.faq">الأسئلة الشائعة</a></li>
+      </ul>
+      <div class="mobile-drawer__actions">
+        <a href="./downloads/StickDani_1.0.0.apk" download="StickDani_1.0.0.apk" data-download-link class="btn btn-primary">
+          <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+          <span data-i18n="cta.download">تحميل تطبيق StickDani للأندرويد</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. Hero Section -->
+    <section id="top" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="section-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.eyebrow">الجيل الجديد من ملصقات واتساب المتحركة بالصوت</span>
+            </div>
+
+            <h1 class="hero-title" data-i18n="hero.title">
+              خلّي ملصقاتك في واتساب
+              <span class="hero-title__accent">تتحرك وتحكي بصوت حقيقي</span>
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+              تطبيق <bdi dir="ltr" class="latin-inline">StickDani</bdi> يجمع لك مئات الملصقات العربية والترند المتحركة بسلاسة <bdi dir="ltr" class="latin-num">30 FPS</bdi> وبصوت واضح متزامن مع الصورة، مصنّفة بدقة ضمن <bdi dir="ltr" class="latin-num">10</bdi> أقسام جاهزة، مع استوديو كامل لصنع ملصقاتك من أي فيديو أو صورة مع صوتك، ودعم مباشر لواتساب العادي وواتساب للأعمال.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="./downloads/StickDani_1.0.0.apk" download="StickDani_1.0.0.apk" data-download-link class="btn btn-primary">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                </svg>
+                <span data-i18n="cta.download">تحميل تطبيق StickDani للأندرويد</span>
+              </a>
+
+              <a href="#how-it-works" class="btn btn-secondary">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+                <span data-i18n="cta.how">كيف يعمل التطبيق؟</span>
+              </a>
+            </div>
+
+            <div class="hero-meta-card" aria-label="ملخص الإصدار">
+              <span class="meta-chip meta-chip--ok">
+                <span data-i18n="meta.stickersLabel">المكتبة:</span>
+                <bdi dir="ltr" class="latin-num" data-meta="stickerCount">909</bdi>
+                <span data-i18n="meta.stickersUnit">ملصق متحرك بصوت</span>
+              </span>
+              <span class="meta-chip">
+                <bdi dir="ltr" class="latin-num" data-meta="packCount">35</bdi>
+                <span data-i18n="meta.packsUnit">حزمة ضمن 10 أقسام</span>
+              </span>
+              <span class="meta-chip">
+                <span data-i18n="meta.sizeLabel">الحجم:</span>
+                <bdi dir="ltr" class="latin-num" data-meta="sizeLabel">95.0 MB</bdi>
+              </span>
+              <span class="meta-chip">
+                <bdi dir="ltr" class="latin-inline" data-meta="minAndroid">Android 5.0 – 15</bdi>
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-stage">
+            <div class="hero-phones">
+              <div class="phone-frame phone-frame--primary">
+                <button id="hero-main-zoom" type="button" class="zoom-trigger" data-lightbox-src="./assets/screens/home-light.png" data-lightbox-caption="الواجهة الرئيسية وحزم الملصقات الصوتية — الوضع الفاتح" aria-label="تكبير لقطة الواجهة الرئيسية">
+                  <img id="hero-main-img" src="./assets/screens/home-light.png" alt="واجهة StickDani الرئيسية">
+                </button>
+              </div>
+              <div class="phone-frame phone-frame--secondary">
+                <button id="hero-studio-zoom" type="button" class="zoom-trigger" data-lightbox-src="./assets/screens/studio-light.png" data-lightbox-caption="استوديو صانع الملصقات الصوتية من الفيديو والصورة — الوضع الفاتح" aria-label="تكبير لقطة الاستوديو">
+                  <img id="hero-studio-img" src="./assets/screens/studio-light.png" alt="استوديو StickDani للملصقات الصوتية">
+                </button>
+              </div>
+            </div>
+            <div class="stage-hint" data-i18n="hero.zoomHint">لقطات حقيقية من داخل التطبيق — اضغط على أي شاشة للتكبير</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Core Pillars & 10 Verified Categories -->
+    <section class="section-surface">
+      <div class="container">
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </div>
+            <h3 data-i18n="p1.t">صوت حقيقي مع كل ملصق</h3>
+            <p data-i18n="p1.d">كل ملصق مُجهَّز بصوت <bdi dir="ltr" class="latin-inline">Ogg/Opus 48kHz</bdi> واضح تماماً ومرتبط بتوقيت الحركة ليعمل فور النقر عليه داخل محادثة واتساب.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            </div>
+            <h3 data-i18n="p2.t">حركة سلسة 30 إطار/ثانية</h3>
+            <p data-i18n="p2.d">جميع الملصقات متحركة فعلياً <bdi dir="ltr" class="latin-num">100%</bdi> بدون أي تقطيش أو صور ثابتة، وبحجم مضغوط ذكي يحافظ على سرعة الإرسال.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </div>
+            <h3 data-i18n="p3.t">استوديو الفيديو والصوت</h3>
+            <p data-i18n="p3.d">قصّ أي فيديو من معرضك وحدّد الثواني التي تريدها، أو ادمج صورتك مع تسجيل صوتي أو ملف صوتي، وأرسله لواتساب بضغطة واحدة.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 data-i18n="p4.t">واتساب العادي والأعمال معاً</h3>
+            <p data-i18n="p4.d">ربط سهل على نفس الهاتف دون الحاجة لجهاز ثانٍ، مع توجيه ذكي صامت لآخر واتساب تستخدمه سواء العادي أو الأعمال.</p>
+          </article>
+        </div>
+
+        <div class="categories-strip" aria-label="الأقسام المصنفة داخل التطبيق">
+          <span class="cat-pill"><span class="cat-pill__dot"></span><span data-i18n="cat.1">قفشات أفلام ومسلسلات</span></span>
+          <span class="cat-pill"><span class="cat-pill__dot"></span><span data-i18n="cat.2">ضحك وقهقهة</span></span>
+          <span class="cat-pill"><span class="cat-pill__dot"></span><span data-i18n="cat.3">قصف جبهات وردود</span></span>
+          <span class="cat-pill"><span class="cat-pill__dot"></span><span data-i18n="cat.4">شامي ومصري شعبي</span></span>
+          <span class="cat-pill"><span class="cat-pill__dot"></span><span data-i18n="cat.5">صدمة واندهاش</span></span>
+          <span class="cat-pill"><span class="cat-pill__dot"></span><span data-i18n="cat.6">قطط وحيوانات ناطقة</span></span>
+          <span class="cat-pill"><span class="cat-pill__dot"></span><span data-i18n="cat.7">ريأكشنات وترند</span></span>
+          <span class="cat-pill"><span class="cat-pill__dot"></span><span data-i18n="cat.8">غضب وعصبية مضحكة</span></span>
+          <span class="cat-pill"><span class="cat-pill__dot"></span><span data-i18n="cat.9">كرتون وأنيمي وميمز</span></span>
+          <span class="cat-pill"><span class="cat-pill__dot"></span><span data-i18n="cat.10">تحيات ومناسبات</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Features Grid -->
+    <section id="features" class="section-canvas">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="feat.eyebrow">مصمّم لتجربة سريعة وممتعة</span>
+          </div>
+          <h2 class="section-title" data-i18n="feat.title">كل ما تحتاجه للملصقات الصوتية في تطبيق واحد</h2>
+          <p class="section-lead" data-i18n="feat.lead">
+            مكتبة متجددة بالكامل خالية من التكرار، مُراجَعة صوتاً وصورة، مع أدوات احترافية لصناعة وإرسال الملصقات بأقصى سرعة على جميع هواتف أندرويد.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <h3 data-i18n="f1.t">تصنيف حقيقي ومدقّق صوتاً وصورة</h3>
+            <p data-i18n="f1.d">كل ملصق تم فحصه بصرياً وصوتياً ليكون في قسمه الصحيح تماماً مع عنوان عربي واضح يعبّر عن الإفيه أو الصوت الحقيقي، بدون أي تكرار.</p>
+            <div class="chip-row">
+              <span class="chip" data-i18n="f1.c1">10 أقسام دقيقة</span>
+              <span class="chip" data-i18n="f1.c2">بحث فوري بالعربية</span>
+              <span class="chip" data-i18n="f1.c3">0% تكرار</span>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <h3 data-i18n="f2.t">استوديو قصّ الفيديو المتحرك 30 FPS</h3>
+            <p data-i18n="f2.d">اختر أي فيديو من جهازك، قصّ اللقطة المضحكة بالثانية، وسيحوّلها الاستوديو مباشرة على جهازك إلى ملصق متحرك بصوت متزامن ويُرسله فوراً لواتساب ويحفظه بقائمة «ملصقاتي المصنوعة».</p>
+            <div class="chip-row">
+              <span class="chip" data-i18n="f2.c1">قصّ دقيق للثواني</span>
+              <span class="chip" data-i18n="f2.c2">معالجة محلية سريعة</span>
+              <span class="chip" data-i18n="f2.c3">حفظ تلقائي</span>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <h3 data-i18n="f3.t">قسم الصورة + الصوت والتسجيل</h3>
+            <p data-i18n="f3.d">اختر أي صورة من معرضك وأضف إليها تسجيلاً صوتياً فورياً بصوتك أو مقطعاً صوتياً من الهاتف لتحويلها إلى ملصق واتساب ناطق بضغطة واحدة.</p>
+            <div class="chip-row">
+              <span class="chip" data-i18n="f3.c1">تسجيل بصوتك</span>
+              <span class="chip" data-i18n="f3.c2">استيراد ملف صوتي</span>
+              <span class="chip" data-i18n="f3.c3">إرسال مباشر</span>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <h3 data-i18n="f4.t">الفقاعة العائمة ولوحة الصوت الفورية</h3>
+            <p data-i18n="f4.d">فعّل الفقاعة العائمة لتختار وترسل أي ملصق صوتي من مفضلتك أو أقسامك مباشرة أثناء الدردشة دون الحاجة للخروج من واتساب.</p>
+            <div class="chip-row">
+              <span class="chip" data-i18n="f4.c1">فقاعة عائمة ذكية</span>
+              <span class="chip" data-i18n="f4.c2">مفضلة وأخيرة</span>
+              <span class="chip" data-i18n="f4.c3">معاينة فورية</span>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <h3 data-i18n="f5.t">توجيه ذكي صامت لواتسابك المفضّل</h3>
+            <p data-i18n="f5.d">اربط واتساب العادي أو واتساب للأعمال أو كليهما بشكل مستقل؛ وعند الضغط على أي ملصق يُرسَل تلقائياً وبسرعة فائقة إلى واتسابك النشط دون نوافذ مزعجة.</p>
+            <div class="chip-row">
+              <span class="chip" data-i18n="f5.c1">واتساب العادي</span>
+              <span class="chip" data-i18n="f5.c2">واتساب للأعمال</span>
+              <span class="chip" data-i18n="f5.c3">إرسال بضغطة</span>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <h3 data-i18n="f6.t">وضع نهاري وليلي · يعمل على كل أجهزة أندرويد</h3>
+            <p data-i18n="f6.d">واجهة عربية عصرية تدعم الوضع الفاتح والداكن بتباين مريح للعين، ومصممة للعمل بسلاسة على جميع الهواتف: سامسونغ، شاومي، ريدمي، ريلمي، هونور، هواوي، إنفنكس، وتكنو.</p>
+            <div class="chip-row">
+              <span class="chip" data-i18n="f6.c1">فاتح + داكن</span>
+              <span class="chip" data-i18n="f6.c2">تحديث يحفظ بياناتك</span>
+              <span class="chip" data-i18n="f6.c3">بدون إعلانات</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. App Screens Showcase -->
+    <section id="showcase" class="section-surface">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="show.eyebrow">جولة داخل التطبيق</span>
+          </div>
+          <h2 class="section-title" data-i18n="show.title">واجهات حقيقية من StickDani</h2>
+          <p class="section-lead" data-i18n="show.lead">تصفّح أقسام الحزم الصوتية، استوديو صناعة الملصقات، لوحة الصوت، وإعدادات الربط والحساب بالوضعين الفاتح والداكن.</p>
+        </div>
+
+        <div class="tablist" role="tablist" aria-label="أقسام شاشات التطبيق">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-show-tab="packs" data-i18n="show.t1">الحزم والأقسام</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-show-tab="studio" data-i18n="show.t2">الاستوديو</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-show-tab="soundboard" data-i18n="show.t3">لوحة الصوت</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-show-tab="account" data-i18n="show.t4">الربط وحسابي</button>
+        </div>
+
+        <div class="tab-panel" data-show-tab-panel="packs">
+          <div class="showcase-card">
+            <div class="showcase-copy">
+              <span class="showcase-tag" data-i18n="show.p.tag">التصفح السريع · 10 أقسام</span>
+              <h3 data-i18n="show.p.h">تصفّح بمساحة شاشة كاملة مع معاينة صوتية فورية</h3>
+              <p data-i18n="show.p.p">عند التمرير للأسفل يختفي الشريط العلوي بانسيابية ليمنحك مساحة عرض واسعة، واضغط على أي ملصق لسماع صوته ومشاهدة حركته متزامنة من الإطار الأول.</p>
+              <ul class="bullet-list">
+                <li data-i18n="show.p.b1">شريط أقسام منظّم: قفشات أفلام، ضحك، قصف جبهات، شامي ومصري، قطط، ريأكشنات، والمزيد.</li>
+                <li data-i18n="show.p.b2">بحث فوري بالأسماء والإفيهات للوصول للرد المناسب خلال ثانية.</li>
+                <li data-i18n="show.p.b3">تبديل سريع بين الوضع الفاتح والوضع الداكن داخل التطبيق.</li>
+              </ul>
+              <div class="variant-switch" data-theme-sync="screen" data-variant-target="img-packs" data-variant-zoom="zoom-packs">
+                <button type="button" class="variant-btn is-active" data-variant-mode="light" data-variant-src="./assets/screens/home-light.png" data-variant-caption-ar="الحزم والأقسام — الوضع الفاتح" data-variant-caption-en="Packs & Categories — Light Mode" data-i18n="common.light">الوضع الفاتح</button>
+                <button type="button" class="variant-btn" data-variant-mode="dark" data-variant-src="./assets/screens/home-dark.png" data-variant-caption-ar="الحزم والأقسام — الوضع الداكن" data-variant-caption-en="Packs & Categories — Dark Mode" data-i18n="common.dark">الوضع الداكن</button>
+              </div>
+            </div>
+            <div class="showcase-media">
+              <div class="phone-frame showcase-phone">
+                <button id="zoom-packs" type="button" class="zoom-trigger" data-lightbox-src="./assets/screens/home-light.png" data-lightbox-caption="الحزم والأقسام — الوضع الفاتح">
+                  <img id="img-packs" src="./assets/screens/home-light.png" alt="واجهة الحزم والأقسام">
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-show-tab-panel="studio" hidden>
+          <div class="showcase-card">
+            <div class="showcase-copy">
+              <span class="showcase-tag" data-i18n="show.s.tag">استوديو داني · فيديو + صورة وصوت</span>
+              <h3 data-i18n="show.s.h">اصنع ملصقك الصوتي وأرسله لواتساب بضغطة</h3>
+              <p data-i18n="show.s.p">قسمان مستقلان: «الفيديو المتحرك» مع شريط قصّ دقيق للثواني، و«الصورة + الصوت» للدمج مع تسجيلك الصوتي أو أي ملف صوتي بجودة <bdi dir="ltr" class="latin-inline">Ogg/Opus 48kHz</bdi>.</p>
+              <ul class="bullet-list">
+                <li data-i18n="show.s.b1">معالجة محلية سريعة بـ 30 إطار/ثانية وتزامن دقيق بين الصوت والصورة.</li>
+                <li data-i18n="show.s.b2">إرسال مباشر لواتساب فور التجهيز مع حفظ تلقائي في «ملصقاتي المصنوعة».</li>
+                <li data-i18n="show.s.b3">يعمل صوت الملصقات المصنوعة داخل واتساب بسلاسة تامة مثل الملصقات الجاهزة.</li>
+              </ul>
+              <div class="variant-switch" data-theme-sync="screen" data-variant-target="img-studio" data-variant-zoom="zoom-studio">
+                <button type="button" class="variant-btn is-active" data-variant-mode="light" data-variant-src="./assets/screens/studio-light.png" data-variant-caption-ar="الاستوديو — الوضع الفاتح" data-variant-caption-en="Studio — Light Mode" data-i18n="common.light">الوضع الفاتح</button>
+                <button type="button" class="variant-btn" data-variant-mode="dark" data-variant-src="./assets/screens/studio-dark.png" data-variant-caption-ar="الاستوديو — الوضع الداكن" data-variant-caption-en="Studio — Dark Mode" data-i18n="common.dark">الوضع الداكن</button>
+              </div>
+            </div>
+            <div class="showcase-media">
+              <div class="phone-frame showcase-phone">
+                <button id="zoom-studio" type="button" class="zoom-trigger" data-lightbox-src="./assets/screens/studio-light.png" data-lightbox-caption="الاستوديو — الوضع الفاتح">
+                  <img id="img-studio" src="./assets/screens/studio-light.png" alt="واجهة استوديو StickDani">
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-show-tab-panel="soundboard" hidden>
+          <div class="showcase-card">
+            <div class="showcase-copy">
+              <span class="showcase-tag" data-i18n="show.sb.tag">لوحة الصوت والفقاعة العائمة</span>
+              <h3 data-i18n="show.sb.h">جرّب الأصوات وأرسل ردودك بأسرع سرعة</h3>
+              <p data-i18n="show.sb.p">لوحة صوت مخصصة للمعاينة الفورية والإرسال السريع، مع فقاعة عائمة منظمة بجميع الأقسام والمفضلة والأخيرة لترد داخل القروبات بثانية.</p>
+              <ul class="bullet-list">
+                <li data-i18n="show.sb.b1">قائمة «مفضلتي» و«الأخيرة» لحفظ أكثر ملصقاتك استخداماً.</li>
+                <li data-i18n="show.sb.b2">فقاعة عائمة خفيفة تفتح وتُغلق بلمسة فوق واتساب.</li>
+                <li data-i18n="show.sb.b3">تشغيل صوتي فوري متزامن مع الإطار الأول لكل ملصق.</li>
+              </ul>
+              <div class="variant-switch" data-theme-sync="screen" data-variant-target="img-sb" data-variant-zoom="zoom-sb">
+                <button type="button" class="variant-btn is-active" data-variant-mode="light" data-variant-src="./assets/screens/soundboard-light.png" data-variant-caption-ar="لوحة الصوت — الوضع الفاتح" data-variant-caption-en="Soundboard — Light Mode" data-i18n="common.light">الوضع الفاتح</button>
+                <button type="button" class="variant-btn" data-variant-mode="dark" data-variant-src="./assets/screens/soundboard-dark.png" data-variant-caption-ar="لوحة الصوت — الوضع الداكن" data-variant-caption-en="Soundboard — Dark Mode" data-i18n="common.dark">الوضع الداكن</button>
+              </div>
+            </div>
+            <div class="showcase-media">
+              <div class="phone-frame showcase-phone">
+                <button id="zoom-sb" type="button" class="zoom-trigger" data-lightbox-src="./assets/screens/soundboard-light.png" data-lightbox-caption="لوحة الصوت — الوضع الفاتح">
+                  <img id="img-sb" src="./assets/screens/soundboard-light.png" alt="واجهة لوحة الصوت">
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-show-tab-panel="account" hidden>
+          <div class="showcase-card">
+            <div class="showcase-copy">
+              <span class="showcase-tag" data-i18n="show.ac.tag">الربط السهل وإدارة الحساب</span>
+              <h3 data-i18n="show.ac.h">اربط واتساب العادي أو الأعمال على نفس الجهاز</h3>
+              <p data-i18n="show.ac.p">شاشة ربط مُحسّنة بالكامل لتسجيل الدخول بسهولة عبر رمز الربط على نفس الهاتف، مع إظهار حالة الاتصال وإعدادات المظهر والتواصل المباشر مع المطوّر.</p>
+              <ul class="bullet-list">
+                <li data-i18n="show.ac.b1">ملف ربط مستقل لواتساب العادي وملف مستقل لواتساب للأعمال.</li>
+                <li data-i18n="show.ac.b2">إدارة كاملة للفقاعة العائمة والأذونات بوضوح تام.</li>
+                <li data-i18n="show.ac.b3">تواصل مباشر مع المطوّر داني هيثم البيطار عبر واتساب.</li>
+              </ul>
+              <div class="variant-switch" data-theme-sync="screen" data-variant-target="img-ac" data-variant-zoom="zoom-ac">
+                <button type="button" class="variant-btn is-active" data-variant-mode="light" data-variant-src="./assets/screens/account-light.png" data-variant-caption-ar="الربط وحسابي — الوضع الفاتح" data-variant-caption-en="WhatsApp Link & Account — Light Mode" data-i18n="common.light">الوضع الفاتح</button>
+                <button type="button" class="variant-btn" data-variant-mode="dark" data-variant-src="./assets/screens/account-dark.png" data-variant-caption-ar="الربط وحسابي — الوضع الداكن" data-variant-caption-en="WhatsApp Link & Account — Dark Mode" data-i18n="common.dark">الوضع الداكن</button>
+              </div>
+            </div>
+            <div class="showcase-media">
+              <div class="phone-frame showcase-phone">
+                <button id="zoom-ac" type="button" class="zoom-trigger" data-lightbox-src="./assets/screens/account-light.png" data-lightbox-caption="الربط وحسابي — الوضع الفاتح">
+                  <img id="img-ac" src="./assets/screens/account-light.png" alt="واجهة الربط والحساب">
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. How to Use Guide (#how-it-works) -->
+    <section id="how-it-works" class="section-canvas">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="how.eyebrow">دليل التشغيل السريع</span>
+          </div>
+          <h2 class="section-title" data-i18n="how.title">طريقة استخدام StickDani خطوة بخطوة</h2>
+          <p class="section-lead" data-i18n="how.lead">ثلاث خطوات بسيطة تفصلك عن إرسال وحفظ الملصقات المتحركة بصوتها الحقيقي على نفس هاتفك.</p>
+        </div>
+
+        <div class="tablist" role="tablist" aria-label="دليل خطوات الاستخدام">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-how-tab="link" data-i18n="how.t1">1. الربط بواتساب</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-how-tab="send" data-i18n="how.t2">2. الإرسال والحفظ</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-how-tab="studio" data-i18n="how.t3">3. صناعة ملصقك</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-how-tab="bubble" data-i18n="how.t4">4. الفقاعة العائمة</button>
+        </div>
+
+        <div class="tab-panel" data-how-tab-panel="link">
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-num">1</div>
+              <h3 data-i18n="how.l1.t">افتح التطبيق واختر واتسابك</h3>
+              <p data-i18n="how.l1.d">بعد التثبيت ومنح الأذونات الأساسية، اضغط على زر «ربط واتساب» واختر واتساب العادي أو واتساب للأعمال (يمكنك ربط كليهما بشكل منفصل).</p>
+            </article>
+            <article class="step-card">
+              <div class="step-num">2</div>
+              <h3 data-i18n="how.l2.t">اطلب الربط برقم الهاتف</h3>
+              <p data-i18n="how.l2.d">اضغط «الربط برقم الهاتف» وأدخل رقمك ليظهر لك رمز مكوّن من 8 خانات على نفس الجهاز، وانسخه بنقرة واحدة.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-num">3</div>
+              <h3 data-i18n="how.l3.t">أكّد الرمز في الأجهزة المرتبطة</h3>
+              <p data-i18n="how.l3.d">افتح واتساب → الأجهزة المرتبطة → ربط جهاز → الربط برقم الهاتف، والصق الرمز. خلال ثوانٍ يصبح الربط جاهزاً لمرة واحدة فقط.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-how-tab-panel="send" hidden>
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-num">1</div>
+              <h3 data-i18n="how.s1.t">تصفّح الأقسام واسمع المعاينة</h3>
+              <p data-i18n="how.s1.d">اختر أي قسم من الأقسام العشرة أو ابحث بالكلمة، واضغط على أي ملصق لسماع صوته الواضح ومشاهدة حركته قبل الإرسال.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-num">2</div>
+              <h3 data-i18n="how.s2.t">أرسل الملصق بصوته بضغطة</h3>
+              <p data-i18n="how.s2.d">اضغط زر الإرسال بالصوت ليصل الملصق مباشرة إلى محادثتك مع نفسك (أو المحادثة المختارة) داخل واتساب بصوته الكامل.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-num">3</div>
+              <h3 data-i18n="how.s3.t">احفظه بالمفضلة داخل واتساب</h3>
+              <p data-i18n="how.s3.d">داخل واتساب اضغط على الملصق للاستماع لصوته، أو اختر «إضافة إلى المفضلة» ليصبح متاحاً دائماً في لوحة ملصقات واتساب لإعادة إرساله لأي صديق.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-how-tab-panel="studio" hidden>
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-num">1</div>
+              <h3 data-i18n="how.st1.t">اختر قسم الفيديو أو الصورة والصوت</h3>
+              <p data-i18n="how.st1.d">افتح تبويب «الاستوديو» واختر «فيديو متحرك بصوت» لقص مقطع من معرضك، أو «صورة + صوت» لدمج صورة مع صوتك أو مقطع صوتي.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-num">2</div>
+              <h3 data-i18n="how.st2.t">حدّد الثواني وعاين النتيجة</h3>
+              <p data-i18n="how.st2.d">اسحب مؤشر البداية والنهاية لتحديد اللقطة المناسبة بالضبط (ضمن المدة المثالية لواتساب) وتحقق من الصوت والحركة.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-num">3</div>
+              <h3 data-i18n="how.st3.t">إرسال فوري وحفظ بملصقاتي</h3>
+              <p data-i18n="how.st3.d">اضغط «صناعة وإرسال بالصوت» ليتم ترميز الملصق محلياً بـ 30 إطار/ثانية وصوت <bdi dir="ltr" class="latin-inline">Ogg/Opus</bdi> وإرساله فوراً مع حفظه في «ملصقاتي المصنوعة».</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-how-tab-panel="bubble" hidden>
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-num">1</div>
+              <h3 data-i18n="how.b1.t">فعّل الفقاعة العائمة</h3>
+              <p data-i18n="how.b1.d">من تبويب «حسابي» أو الشريط العلوي فعّل إذن الظهور فوق التطبيقات مرة واحدة لتظهر أيقونة <bdi dir="ltr" class="latin-inline">StickDani</bdi> العائمة.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-num">2</div>
+              <h3 data-i18n="how.b2.t">افتحها وأنت داخل واتساب</h3>
+              <p data-i18n="how.b2.d">أثناء الدردشة مع أصدقائك اضغط على الفقاعة العائمة لتفتح لك قائمة سريعة فيها «الكل»، «مفضلتي»، «الأخيرة» وجميع الأقسام.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-num">3</div>
+              <h3 data-i18n="how.b3.t">أرسل الرد الصوتي فوراً</h3>
+              <p data-i18n="how.b3.d">اختر الملصق المناسب ليُرسَل بصوته مباشرة وتعود فوراً لمحادثتك دون تبديل التطبيقات.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Official Direct Download (#download) -->
+    <section id="download" class="section-surface">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="dl.eyebrow">تحميل رسمي ومباشر</span>
+          </div>
+          <h2 class="section-title" data-i18n="dl.title">حمّل تطبيق StickDani للأندرويد</h2>
+          <p class="section-lead" data-i18n="dl.lead">نسخة رسمية موقّعة ومفحوصة بالكامل للتحميل المباشر والسريع من نفس الموقع دون تحويلات خارجية أو إعلانات.</p>
+        </div>
+
+        <div class="download-grid">
+          <div class="dl-card">
+            <div class="dl-head">
+              <div class="dl-title">
+                <img src="./assets/brand/stickdani_icon_512.png" alt="أيقونة StickDani" width="56" height="56">
+                <div>
+                  <h3><bdi dir="ltr" class="latin-inline">StickDani</bdi> <span data-i18n="dl.forAndroid">للأندرويد</span></h3>
+                  <div class="dl-trust" data-i18n="dl.trust">نسخة موقّعة رسمياً · خالية من الإعلانات · تحديث آمن فوق النسخة السابقة</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="spec-grid">
+              <div class="spec-box">
+                <span class="spec-label" data-i18n="dl.specVer">الإصدار والمكتبة</span>
+                <span class="spec-val"><bdi dir="ltr" class="latin-num" data-meta="version">1.0</bdi> · <bdi dir="ltr" class="latin-num" data-meta="packCount">35</bdi> <span data-i18n="dl.packsWord">حزمة</span></span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-label" data-i18n="dl.specSize">حجم الملف</span>
+                <span class="spec-val"><bdi dir="ltr" class="latin-num" data-meta="sizeLabel">95.0 MB</bdi></span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-label" data-i18n="dl.specOs">التوافق</span>
+                <span class="spec-val"><bdi dir="ltr" class="latin-inline" data-meta="minAndroid">Android 5.0 – 15</bdi></span>
+              </div>
+            </div>
+
+            <a href="./downloads/StickDani_1.0.0.apk" download="StickDani_1.0.0.apk" data-download-link class="btn btn-primary">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+              </svg>
+              <span data-i18n="dl.btn">تحميل ملف التطبيق المباشر (APK)</span>
+            </a>
+
+            <div class="sha-box">
+              <span class="sha-text" id="apk-sha256" data-meta="sha256">SHA-256: 2fba3481982a6f7cc921bbf17686a7ab8cc9a647aa3a1d8322e8aa20ad794fce</span>
+              <button type="button" id="copy-sha-btn" class="copy-btn" data-i18n="common.copy">نسخ</button>
+            </div>
+          </div>
+
+          <div class="install-card">
+            <h3 data-i18n="inst.title">خطوات التثبيت السريع على هاتفك</h3>
+            <ol class="install-list">
+              <li data-i18n="inst.s1">اضغط على زر «تحميل ملف التطبيق المباشر» وانتظر اكتمال تنزيل ملف <bdi dir="ltr" class="mono-code">StickDani_1.0.0.apk</bdi>.</li>
+              <li data-i18n="inst.s2">افتح الملف من الإشعارات أو مجلد التنزيلات، وإذا طلب أندرويد ذلك، فعّل خيار «السماح بالتثبيت من هذا المصدر» لمرة واحدة.</li>
+              <li data-i18n="inst.s3">اضغط «تثبيت» أو «تحديث»، ثم افتح <bdi dir="ltr" class="latin-inline">StickDani</bdi> واستمتع بجميع الملصقات الصوتية الجديدة فوراً.</li>
+            </ol>
+            <div class="install-note" data-i18n="inst.note">
+              <strong>ملاحظة التحديث:</strong> إذا كانت لديك نسخة سابقة من <bdi dir="ltr" class="latin-inline">StickDani</bdi>، سيتحدّث التطبيق مباشرة فوقها مع الحفاظ الكامل على مفضلتك وملصقاتك المصنوعة وربط واتساب دون أي فقدان.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ Accordion (#faq) -->
+    <section id="faq" class="section-canvas">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="faq.eyebrow">إجابات واضحة ومباشرة</span>
+          </div>
+          <h2 class="section-title" data-i18n="faq.title">الأسئلة الشائعة</h2>
+          <p class="section-lead" data-i18n="faq.lead">أكثر الأسئلة تكراراً حول تشغيل الصوت في واتساب، الربط على نفس الهاتف، والتحديث الآمن.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-a1">
+              <span data-i18n="faq.1.q">كيف يشتغل صوت الملصق بعد وصوله إلى واتساب؟</span>
+              <span class="faq-icon" aria-hidden="true"><svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div id="faq-a1" class="faq-answer-wrap"><div class="faq-answer-inner">
+              <p class="faq-answer" data-i18n="faq.1.a">يصل الملصق إلى محادثة واتساب مع أيقونة الصوت الصغيرة عليه؛ وبحسب تصميم واتساب الرسمي يكون الصوت صامتاً تلقائياً حتى ينقر المستلم على الملصق ليسمع الصوت المتزامن مع الحركة فوراً. تأكد من تحديث واتساب لديك لآخر إصدار.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a2">
+              <span data-i18n="faq.2.q">هل أحتاج إلى هاتف ثانٍ لربط التطبيق بواتساب؟</span>
+              <span class="faq-icon" aria-hidden="true"><svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div id="faq-a2" class="faq-answer-wrap"><div class="faq-answer-inner">
+              <p class="faq-answer" data-i18n="faq.2.a">أبداً! يمكنك الربط على نفس الهاتف بسهولة تامة عبر خيار «الربط برقم الهاتف» واستخدام رمز الـ 8 خانات الذي ينسخه التطبيق لك تلقائياً وتلصقه في «الأجهزة المرتبطة» داخل واتساب.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a3">
+              <span data-i18n="faq.3.q">هل يدعم التطبيق واتساب العادي وواتساب للأعمال معاً؟</span>
+              <span class="faq-icon" aria-hidden="true"><svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div id="faq-a3" class="faq-answer-wrap"><div class="faq-answer-inner">
+              <p class="faq-answer" data-i18n="faq.3.a">نعم بالكامل. يخصص التطبيق ملف اتصال مستقل لواتساب العادي وآخر لواتساب للأعمال، ويوجّه إرسالك تلقائياً وبصمت إلى آخر واتساب تستخدمه بضغطة واحدة دون إزعاجك بسؤال متكرر.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a4">
+              <span data-i18n="faq.4.q">هل تعمل الملصقات التي أصنعها في الاستوديو بصوت حقيقي في واتساب؟</span>
+              <span class="faq-icon" aria-hidden="true"><svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div id="faq-a4" class="faq-answer-wrap"><div class="faq-answer-inner">
+              <p class="faq-answer" data-i18n="faq.4.a">نعم 100%. يقوم محرك الترميز المدمج داخل الهاتف بإنشاء ملصق متحرك بسلاسة 30 إطار/ثانية مع مسار صوتي قياسي بصيغة <bdi dir="ltr" class="latin-inline">Ogg/Opus 48kHz</bdi> يعمل داخل واتساب بدون أي خطأ، سواء من قسم الفيديو أو قسم الصورة والصوت.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a5">
+              <span data-i18n="faq.5.q">هل سأفقد مفضلتي أو ملصقاتي المصنوعة عند تثبيت التحديث؟</span>
+              <span class="faq-icon" aria-hidden="true"><svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div id="faq-a5" class="faq-answer-wrap"><div class="faq-answer-inner">
+              <p class="faq-answer" data-i18n="faq.5.a">لا، التحديث موقّع بنفس المفتاح الرسمي ويثبّت مباشرة فوق النسخة السابقة مع الحفاظ الكامل على مفضلتك، ملصقاتك المصنوعة في الاستوديو، وإعدادات ربط واتساب.</p>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Executive Footer & Developer Credit -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#top" class="brand-lockup" aria-label="العودة إلى الأعلى">
+            <img class="brand-lockup__mark" src="./assets/brand/logo-light.svg" data-brand-logo alt="" width="40" height="40">
+            <span class="brand-lockup__text">
+              <bdi dir="ltr" class="brand-lockup__name">Stick<span class="brand-lockup__accent">Dani</span></bdi>
+              <span class="brand-lockup__sub" data-i18n="brand.sub">ملصقات واتساب بالصوت الحقيقي</span>
+            </span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer.tagline">
+            تطبيق الملصقات الصوتية المتحركة لواتساب — مكتبة عربية وترند مصنّفة بدقة، استوديو فيديو وصوت متكامل، وسلاسة 30 إطار/ثانية على جميع هواتف أندرويد.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title" data-i18n="footer.sections">أقسام الموقع</h2>
+          <ul class="footer-links">
+            <li><a href="#features" data-i18n="nav.features">المزايا</a></li>
+            <li><a href="#showcase" data-i18n="nav.showcase">الواجهات</a></li>
+            <li><a href="#how-it-works" data-i18n="nav.how">طريقة الاستخدام</a></li>
+            <li><a href="#download" data-i18n="nav.download">التحميل</a></li>
+            <li><a href="#faq" data-i18n="nav.faq">الأسئلة الشائعة</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact-card">
+          <h2 class="footer-col-title" data-i18n="footer.contactTitle">التواصل والدعم المباشر</h2>
+          <p data-i18n="footer.contactDesc">للاستفسارات، الملاحظات، أو اقتراح ملصقات جديدة، تواصل مباشرة مع المطوّر عبر واتساب.</p>
+          <a href="https://wa.me/963997804468" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" aria-label="تواصل عبر واتساب على الرقم +963 997 804 468">
+            <span class="wa-main">
+              <span class="wa-badge" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.766.461 3.49 1.337 5.008L2 22l5.109-1.34a9.97 9.97 0 0 0 4.922 1.292h.004c5.522 0 10.015-4.493 10.015-10.016C22.05 6.413 17.554 2 12.031 2zm0 18.268h-.003a8.293 8.293 0 0 1-4.229-1.158l-.303-.18-3.031.795.809-2.956-.197-.314a8.267 8.267 0 0 1-1.268-4.44c0-4.573 3.72-8.294 8.295-8.294 2.215 0 4.297.864 5.863 2.431a8.241 8.241 0 0 1 2.426 5.867c-.002 4.574-3.722 8.249-8.362 8.249zm4.549-6.212c-.249-.125-1.474-.727-1.703-.81-.228-.083-.395-.125-.561.125-.166.249-.644.81-.789.976-.145.166-.291.187-.54.062-.249-.125-1.052-.388-2.004-1.237-.741-.661-1.241-1.477-1.386-1.726-.145-.249-.015-.384.11-.508.112-.112.249-.291.374-.436.125-.145.166-.249.249-.415.083-.166.042-.312-.021-.436-.062-.125-.561-1.352-.769-1.851-.202-.486-.408-.42-.561-.428-.145-.007-.312-.009-.478-.009-.166 0-.436.062-.665.312-.228.249-.872.852-.872 2.078s.893 2.411 1.018 2.577c.125.166 1.758 2.684 4.259 3.764.595.257 1.059.41 1.421.525.597.19 1.141.163 1.571.099.479-.072 1.474-.603 1.682-1.185.208-.582.208-1.081.145-1.185-.062-.104-.228-.166-.478-.291z"/>
+                </svg>
+              </span>
+              <span data-i18n="common.whatsapp">تواصل عبر واتساب</span>
+            </span>
+            <bdi dir="ltr" class="btn-whatsapp-phone latin-num">+963 997 804 468</bdi>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-credits">
+          <span data-i18n="footer.credit">برمجة وتصميم: داني هيثم البيطار</span>
+        </div>
+        <div><bdi dir="ltr" class="latin-inline">© 2026 StickDani</bdi></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox__dialog">
+      <div class="lightbox__bar">
+        <h2 id="lightbox-caption" class="lightbox__caption">معاينة مكبّرة</h2>
+        <button id="lightbox-close" type="button" class="lightbox__close" aria-label="إغلاق المعاينة">
+          <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox__body">
+        <img id="lightbox-img" class="lightbox__img" src="./assets/screens/home-light.png" alt="معاينة مكبّرة">
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/main.js" defer></script>
+</body>
+</html>

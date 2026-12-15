@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="StickDani">
+  <defs>
+    <linearGradient id="bgD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101B2E"/>
+      <stop offset="100%" stop-color="#1A3252"/>
+    </linearGradient>
+    <linearGradient id="mkD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#5AF2FF"/>
+    </linearGradient>
+    <mask id="cutD" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect x="0" y="0" width="512" height="512" fill="#FFFFFF"/>
+      <path d="M 292 92 C 294 156 346 211 419 214 Z" fill="#000000"/>
+      <circle cx="206" cy="224" r="22.5" fill="#000000"/>
+      <path d="M 320 202 L 286 224 L 320 246" fill="none" stroke="#000000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 127 291 Q 145 275 162 291" fill="none" stroke="#000000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 350 291 Q 367 275 385 291" fill="none" stroke="#000000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 146 285 C 155 316, 166 332, 181 332 C 196 332, 200 303, 211 303 C 221 303, 223 349, 233 349 C 243 349, 245 279, 256 279 C 267 279, 269 349, 279 349 C 289 349, 291 303, 301 303 C 312 303, 316 332, 331 332 C 346 332, 357 316, 366 285" fill="none" stroke="#000000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#bgD)" stroke="#00E5FF" stroke-opacity="0.35" stroke-width="10"/>
+  <circle cx="404" cy="108" r="24" fill="#FF2A85"/>
+  <path d="M 433.5 220.8 A 181 181 0 1 1 291.2 78.5 L 433.5 220.8 Z" fill="url(#mkD)" mask="url(#cutD)"/>
+</svg>
